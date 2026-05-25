@@ -24,7 +24,7 @@ public class MainActivity extends AppCompatActivity {
     private Toolbar toolbar;
 
     // Fallback URL required for assignment share capabilities
-    private final String GITHUB_URL = "https://github.com/yourusername/namaprojek";
+    private final String GITHUB_URL = "https://github.com/Shafiqfaizzuddin/GoldZakatCalculatorJava";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
