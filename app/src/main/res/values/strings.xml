@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">ZakatCalculatorJavav2</string>
+    <string name="action_theme">Toggle Theme</string>
 </resources>

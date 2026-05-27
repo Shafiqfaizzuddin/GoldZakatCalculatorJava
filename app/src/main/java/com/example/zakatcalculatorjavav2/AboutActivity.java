@@ -1,7 +1,9 @@
 package com.example.zakatcalculatorjavav2;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
-import android.text.method.LinkMovementMethod;
+import android.view.View;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -18,11 +20,16 @@ public class AboutActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        // Example: Making links clickable if you have a TextView with links in your about layout
-        // TextView tvRepoLink = findViewById(R.id.tvRepoLink);
-        // if (tvRepoLink != null) {
-        //     tvRepoLink.setMovementMethod(LinkMovementMethod.getInstance());
-        // }
+        TextView tvGithubLink = findViewById(R.id.tvGithubLink);
+        if (tvGithubLink != null) {
+            tvGithubLink.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Shafiqfaizzuddin/GoldZakatCalculatorJava"));
+                    startActivity(intent);
+                }
+            });
+        }
     }
 
     @Override

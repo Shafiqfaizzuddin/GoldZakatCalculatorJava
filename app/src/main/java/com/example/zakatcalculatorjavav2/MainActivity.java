@@ -11,6 +11,7 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
 import com.google.android.material.textfield.TextInputEditText;
 import java.util.Locale;
@@ -121,10 +122,22 @@ public class MainActivity extends AppCompatActivity {
         etGoldValue.clearFocus();
     }
 
-    // Creating Action Bar Menu Options
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main_menu, menu);
+        
+        // Update the theme icon based on current mode
+        MenuItem themeItem = menu.findItem(R.id.action_theme);
+        int nightMode = AppCompatDelegate.getDefaultNightMode();
+        
+        if (nightMode == AppCompatDelegate.MODE_NIGHT_YES) {
+            themeItem.setIcon(R.drawable.ic_light_mode);
+            themeItem.setTitle("Switch to Light Mode");
+        } else {
+            themeItem.setIcon(R.drawable.ic_dark_mode);
+            themeItem.setTitle("Switch to Dark Mode");
+        }
+        
         return true;
     }
 
@@ -133,7 +146,16 @@ public class MainActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
 
-        if (id == R.id.action_share) {
+        if (id == R.id.action_theme) {
+            // Toggle Theme Logic
+            int nightMode = AppCompatDelegate.getDefaultNightMode();
+            if (nightMode == AppCompatDelegate.MODE_NIGHT_YES) {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+            } else {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+            }
+            return true;
+        } else if (id == R.id.action_share) {
             // Intent instantiation for dynamic URL profile sharing
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");

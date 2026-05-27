@@ -3,21 +3,26 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light">
+    android:fitsSystemWindows="true"
+    android:background="@color/app_background">
 
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_light"
+        android:background="@color/app_background"
+        android:paddingTop="32dp"
         app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:title="Gold Zakat Estimator"
-            app:titleTextColor="@color/primary_green"
-            app:layout_scrollFlags="scroll" />
+            app:layout_anchor="@+id/appBarLayout"
+            app:layout_anchorGravity="bottom|center"
+            app:layout_scrollFlags="scroll"
+            app:title="GoldZakat Calc App"
+            app:titleTextColor="@color/primary_green" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -61,7 +66,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Enter the weight, select type, and provide current gold rate to calculate your payable Zakat."
-                        android:textColor="@color/text_muted"
+                        android:textColor="@color/app_text_secondary"
                         android:textSize="14sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -96,7 +101,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Type of Gold:"
-                        android:textColor="@color/text_dark"
+                        android:textColor="@color/app_text_primary"
                         android:textStyle="bold"
                         android:layout_marginBottom="8dp"/>
                     <RadioGroup
@@ -165,7 +170,7 @@
                 android:layout_height="wrap_content"
                 android:text="Calculation Results"
                 android:textStyle="bold"
-                android:textColor="@color/text_dark"
+                android:textColor="@color/app_text_primary"
                 android:textSize="18sp"
                 android:layout_marginBottom="12dp"/>
 
@@ -175,7 +180,7 @@
                 android:layout_height="wrap_content"
                 android:text="Total Gold Value: RM 0.00"
                 android:textSize="15sp"
-                android:textColor="@color/text_dark"
+                android:textColor="@color/app_text_primary"
                 android:layout_marginBottom="6dp"/>
 
             <TextView
@@ -184,7 +189,7 @@
                 android:layout_height="wrap_content"
                 android:text="Zakat Payable Value: RM 0.00"
                 android:textSize="15sp"
-                android:textColor="@color/text_dark"
+                android:textColor="@color/app_text_primary"
                 android:layout_marginBottom="6dp"/>
 
             <TextView
